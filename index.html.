@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME V1 - AIM+ESP</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:350px;
+    text-align:center;
+}
+
+.avatar{
+    width:220px;
+    height:auto;
+    object-fit:contain;
+    display:block;
+    margin:0 auto 20px;
+    border:none;
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+}
+
+h1{
+    color:#ff00ff;
+    font-size:32px;
+}
+
+h2{
+    color:#00bfff;
+    margin:10px 0 25px;
+    font-size:22px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:2px solid #00bfff;
+    background:#111;
+    color:#fff;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:2px solid #00d9ff;
+    border-radius:10px;
+    background:#000;
+    color:#00d9ff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#00d9ff;
+    color:#000;
+}
+
+.telegram{
+    margin-top:30px;
+    padding:20px;
+    border:2px solid purple;
+    border-radius:12px;
+}
+
+.telegram h3{
+    margin-bottom:15px;
+    color:#fff;
+}
+
+.join{
+    background:purple;
+    color:#fff;
+    border:none;
+}
+
+.join:hover{
+    background:#b000ff;
+    color:#fff;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<img src="https://i.supaimg.com/4a73d16b-2457-4190-b7c5-f582818a519f/440e8a13-8ce8-4967-9e2a-78f421a1af78.png"
+     class="avatar"
+     alt="PRIME Logo">
+
+<h1>PRIME</h1>
+<h2>V1 — AIM+ESP</h2>
+
+<input type="text" id="keyBox" placeholder="- Press Generate -" readonly>
+
+<button onclick="generateKey()">
+GENERATE KEY
+</button>
+
+<button onclick="copyKey()">
+COPY KEY
+</button>
+
+<div class="telegram">
+    <h3>❤️ Any Problem? Join Telegram!</h3>
+
+    <a href="https://telegram.me/+B8wktmK222U0ZWM1" target="_blank" style="text-decoration:none;">
+        <button class="join">JOIN NOW</button>
+    </a>
+</div>
+
+</div>
+
+<script>
+function generateKey(){
+
+const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+function part(){
+let txt="";
+for(let i=0;i<4;i++){
+txt+=chars[Math.floor(Math.random()*chars.length)];
+}
+return txt;
+}
+
+let key="PRIME-"+part()+"-"+part()+"-"+part();
+
+document.getElementById("keyBox").value=key;
+}
+
+function copyKey(){
+
+const key=document.getElementById("keyBox");
+
+if(key.value==""){
+alert("Please generate a key first!");
+return;
+}
+
+navigator.clipboard.writeText(key.value).then(function(){
+alert("✅ Key Copied Successfully!");
+}).catch(function(){
+key.select();
+document.execCommand("copy");
+alert("✅ Key Copied Successfully!");
+});
+
+}
+</script>
+
+</body>
+</html>
+    
